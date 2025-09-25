@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Repositorio Académico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+       * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a, #1a0000, #330000);
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+.admin-header {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 1rem 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+}
+
+.admin-nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-nav h1 {
+    color: #ff0000;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+.admin-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.admin-button {
+    background: #ff0000;
+    color: #0a0a0a;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.admin-button:hover {
+    background: #ff1a1a;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+.admin-button.logout {
+    background: #b30000;
+    color: white;
+}
+
+.admin-button.logout:hover {
+    background: #e60000;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+.admin-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.admin-section {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.section-title {
+    color: #ff0000;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #ff8080;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #330000;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-size: 1rem;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.links-container {
+    margin-top: 15px;
+}
+
+.link-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.link-input input, .link-input select {
+    flex: 1;
+}
+
+.btn-remove {
+    background: #b30000;
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-add {
+    background: #ff0000;
+    color: #0a0a0a;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-add:hover {
+    background: #ff1a1a;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+.data-list {
+    margin-top: 20px;
+}
+
+.data-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid #ff0000;
+}
+
+.data-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.data-title {
+    font-weight: 600;
+    color: #ff0000;
+    text-shadow: 0 0 8px rgba(255, 0, 0, 0.7);
+}
+
+.data-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-edit {
+    background: #660000;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.btn-delete {
+    background: #cc0000;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    display: none;
+}
+
+.message.success {
+    background: #006600;
+    color: white;
+    display: block;
+}
+
+.message.error {
+    background: #cc0000;
+    color: white;
+    display: block;
+}
+
+/* Vista previa tarjeta */
+.preview-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 1.8rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    color: #333;
+    margin-top: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.preview-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin-bottom: 1.2rem;
+    position: relative;
+}
+
+.preview-number {
+    background: #ff0000;
+    color: white;
+    font-weight: 700;
+    font-size: 1.3rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 6px rgba(255, 0, 0, 0.5);
+}
+
+.preview-titles {
+    flex: 1;
+}
+
+.preview-titles h2 {
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: #1a1a1a;
+    margin-bottom: 0.3rem;
+    line-height: 1.3;
+}
+
+.preview-subtitle {
+    font-weight: 500;
+    font-size: 1rem;
+    color: #666;
+}
+
+.preview-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #b30000;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.preview-badge.new {
+    background: #ff3333;
+    color: #fff;
+}
+
+.preview-badge.important {
+    background: #990000;
+}
+
+.preview-body {
+    margin-top: 1rem;
+}
+
+.preview-description {
+    margin-bottom: 1.2rem;
+    line-height: 1.5;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+.preview-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.preview-tag {
+    background: #330000;
+    color: #ff0000;
+    padding: 0.3rem 0.7rem;
+    border-radius: 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-shadow: 0 0 5px rgba(255, 0, 0, 0.6);
+}
+
+.preview-actions {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.preview-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.preview-button {
+    background: #ff0000;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 4px rgba(255, 0, 0, 0.4);
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+.links-container {
+    margin: 20px auto;
+    padding: 20px;
+    background: rgba(20, 20, 20, 0.9);
+    border-radius: 15px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.6);
+    color: #fff;
+    width: 90%;
+    max-width: 700px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.links-container h3 {
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ff3b3b;
+    text-align: center;
+}
+
+#links-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.link-input {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #1a1a1a;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #ff3b3b;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    animation: slideUp 0.8s ease forwards;
+    opacity: 0;
+}
+
+.link-input:nth-child(1) { animation-delay: 0.2s; }
+.link-input:nth-child(2) { animation-delay: 0.4s; }
+.link-input:nth-child(3) { animation-delay: 0.6s; }
+.link-input:nth-child(4) { animation-delay: 0.8s; }
+
+.link-input input,
+.link-input select {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+    background: #fff;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.link-input input:focus,
+.link-input select:focus {
+    box-shadow: 0 0 0 2px #ff3b3b;
+    transform: scale(1.02);
+}
+
+.link-input .link-name {
+    max-width: 160px;
+}
+
+.link-input .link-url {
+    flex: 2;
+}
+
+.link-input .link-type {
+    flex: 0.8;
+    background: #fff;
+    cursor: pointer;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ff3b3b;
+    border-radius: 8px;
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    appearance: none; /* quita el estilo por defecto */
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+select:focus {
+    border-color: #ff3b3b;
+    box-shadow: 0 0 6px #ff3b3b;
+    transform: scale(1.02);
+}
+
+/* Estilo del desplegable (funciona en la mayoría de navegadores modernos) */
+select option {
+    background: #1a1a1a;
+    color: #fff;
+    padding: 10px;
+}
+
+select option:hover {
+    background: #ff3b3b;
+    color: #fff;
+}
+
+
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <nav class="admin-nav">
+            <h1><i class="fas fa-cogs"></i> Panel de Administración</h1>
+            <div class="admin-actions">
+                <button class="admin-button" onclick="window.location.href='index.html'">
+                    <i class="fas fa-home"></i> Ver Repositorio
+                </button>
+                <button class="admin-button logout" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+        <div id="message" class="message"></div>
+
+        <section class="admin-section">
+            <h2 class="section-title"><i class="fas fa-plus-circle"></i> Gestionar Semanas</h2>
+            <form id="week-form">
+                <input type="hidden" id="edit-index" value="-1">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="week-number">Número de Semana:</label>
+                        <input type="text" id="week-number" placeholder="Ej: 01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="week-status">Estado:</label>
+                        <select id="week-status" required>
+                            <option value="Actualizado">Actualizado</option>
+                            <option value="Nuevo">Nuevo</option>
+                            <option value="Importante">Importante</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="week-title">Título:</label>
+                        <input type="text" id="week-title" placeholder="Título de la semana" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="week-subtitle">Subtítulo:</label>
+                        <input type="text" id="week-subtitle" placeholder="Subtítulo descriptivo" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="week-description">Descripción:</label>
+                        <textarea id="week-description" placeholder="Descripción detallada de la semana" required></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="week-tags">Etiquetas (separadas por comas):</label>
+                        <input type="text" id="week-tags" placeholder="Ej: Canva, Miro, PDF">
+                    </div>
+                </div>
+
+                <div class="links-container">
+                    <h3>Enlaces de Materiales:</h3>
+                    <div id="links-container">
+                        <div class="link-input">
+                            <input type="text" placeholder="Nombre del enlace" class="link-name">
+                            <input type="url" placeholder="URL del enlace" class="link-url">
+                            <select class="link-type">
+                                <option value="default">Tipo por defecto</option>
+                                <option value="canva">Canva</option>
+                                <option value="miro">Miro</option>
+                                <option value="sheets">Hojas de cálculo</option>
+                                <option value="exam">Examen</option>
+                                <option value="pdf">PDF</option>
+                                <option value="docs">Documentos</option>
+                            </select>
+                            <button type="button" class="btn-remove" onclick="removeLink(this)">×</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-add" onclick="addLink()">
+                        <i class="fas fa-plus"></i> Agregar Enlace
+                    </button>
+                </div>
+
+                <div class="form-actions" style="margin-top: 20px; display: flex; gap: 10px;">
+                    <button type="submit" class="admin-button" id="submit-button">
+                        <i class="fas fa-save"></i> Guardar Semana
+                    </button>
+                    <button type="button" class="admin-button" id="cancel-edit" style="background: #6B7280; display: none;">
+                        <i class="fas fa-times"></i> Cancelar Edición
+                    </button>
+                    <button type="button" class="admin-button" onclick="previewCard()" style="background: #8B5CF6;">
+                        <i class="fas fa-eye"></i> Vista Previa
+                    </button>
+                </div>
+            </form>
+
+            <!-- Vista previa de la tarjeta -->
+            <div id="preview-container" style="display: none;">
+                <h3 style="color: #0ff; margin-top: 30px;">Vista Previa:</h3>
+                <div class="preview-card" id="preview-card">
+                    <!-- La vista previa se generará aquí -->
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <h2 class="section-title"><i class="fas fa-list"></i> Semanas Existentes</h2>
+            <div class="data-list" id="weeks-list">
+                <!-- Las semanas se cargarán aquí -->
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Verificar si el administrador ha iniciado sesión
+        document.addEventListener('DOMContentLoaded', function() {
+            if (localStorage.getItem('adminLoggedIn') !== 'true') {
+                window.location.href = 'admin-login.html';
+            }
+            
+            loadWeeks();
+            
+            // Configurar el botón de logout
+            document.getElementById('logout-btn').addEventListener('click', function() {
+                localStorage.removeItem('adminLoggedIn');
+                window.location.href = 'admin-login.html';
+            });
+
+            // Configurar el botón de cancelar edición
+            document.getElementById('cancel-edit').addEventListener('click', function() {
+                resetForm();
+            });
+        });
+
+        // Función para agregar enlace en el formulario
+        function addLink() {
+            const container = document.getElementById('links-container');
+            const newLink = document.createElement('div');
+            newLink.className = 'link-input';
+            newLink.innerHTML = `
+                <input type="text" placeholder="Nombre del enlace" class="link-name">
+                <input type="url" placeholder="URL del enlace" class="link-url">
+                <select class="link-type">
+                    <option value="default">Tipo por defecto</option>
+                    <option value="canva">Canva</option>
+                    <option value="miro">Miro</option>
+                    <option value="sheets">Hojas de cálculo</option>
+                    <option value="exam">Examen</option>
+                    <option value="pdf">PDF</option>
+                    <option value="docs">Documentos</option>
+                </select>
+                <button type="button" class="btn-remove" onclick="removeLink(this)">×</button>
+            `;
+            container.appendChild(newLink);
+        }
+
+        // Función para eliminar enlace en el formulario
+        function removeLink(button) {
+            if (document.querySelectorAll('#links-container .link-input').length > 1) {
+                button.parentElement.remove();
+            }
+        }
+
+        // Manejar el envío del formulario
+        document.getElementById('week-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Recoger datos del formulario
+            const weekData = {
+                week: document.getElementById('week-number').value,
+                title: document.getElementById('week-title').value,
+                subtitle: document.getElementById('week-subtitle').value,
+                status: document.getElementById('week-status').value,
+                description: document.getElementById('week-description').value,
+                tags: document.getElementById('week-tags').value.split(',').map(tag => tag.trim()).filter(tag => tag !== ''),
+                links: []
+            };
+            
+            // Recoger enlaces
+            const linkInputs = document.querySelectorAll('#links-container .link-input');
+            linkInputs.forEach(input => {
+                const name = input.querySelector('.link-name').value;
+                const url = input.querySelector('.link-url').value;
+                const type = input.querySelector('.link-type').value;
+                
+                if (name && url) {
+                    weekData.links.push({ name, url, type });
+                }
+            });
+            
+            // Obtener índice de edición
+            const editIndex = parseInt(document.getElementById('edit-index').value);
+            const weeksData = JSON.parse(localStorage.getItem('weeksData')) || [];
+            
+            if (editIndex >= 0) {
+                // Modo edición: actualizar semana existente
+                weeksData[editIndex] = weekData;
+                showMessage('Semana actualizada correctamente', 'success');
+            } else {
+                // Modo creación: agregar nueva semana
+                weeksData.push(weekData);
+                showMessage('Semana agregada correctamente', 'success');
+            }
+            
+            // Guardar en localStorage
+            localStorage.setItem('weeksData', JSON.stringify(weeksData));
+            
+            // Recargar la lista
+            loadWeeks();
+            
+            // Limpiar formulario
+            resetForm();
+        });
+
+        // Cargar semanas en la lista
+        function loadWeeks() {
+            const weeksData = JSON.parse(localStorage.getItem('weeksData')) || [];
+            const container = document.getElementById('weeks-list');
+            
+            if (weeksData.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #9ad6e3;">No hay semanas creadas aún.</p>';
+                return;
+            }
+            
+            // Ordenar semanas por número
+            weeksData.sort((a, b) => parseInt(a.week) - parseInt(b.week));
+            
+            container.innerHTML = weeksData.map((week, index) => `
+                <div class="data-item">
+                    <div class="data-header">
+                        <div class="data-title">Semana ${week.week}: ${week.title}</div>
+                        <div class="data-actions">
+                            <button class="btn-edit" onclick="editWeek(${index})">
+                                <i class="fas fa-edit"></i> Editar
+                            </button>
+                            <button class="btn-delete" onclick="deleteWeek(${index})">
+                                <i class="fas fa-trash"></i> Eliminar
+                            </button>
+                        </div>
+                    </div>
+                    <div>${week.subtitle}</div>
+                    <div><strong>Estado:</strong> ${week.status}</div>
+                    <div><strong>Enlaces:</strong> ${week.links ? week.links.length : 0}</div>
+                    <div><strong>Etiquetas:</strong> ${week.tags ? week.tags.join(', ') : 'Ninguna'}</div>
+                </div>
+            `).join('');
+        }
+
+        // Editar semana
+        function editWeek(index) {
+            const weeksData = JSON.parse(localStorage.getItem('weeksData')) || [];
+            const week = weeksData[index];
+            
+            if (week) {
+                // Llenar el formulario con los datos de la semana
+                document.getElementById('week-number').value = week.week;
+                document.getElementById('week-title').value = week.title;
+                document.getElementById('week-subtitle').value = week.subtitle;
+                document.getElementById('week-status').value = week.status;
+                document.getElementById('week-description').value = week.description;
+                document.getElementById('week-tags').value = week.tags ? week.tags.join(', ') : '';
+                
+                // Limpiar y llenar los enlaces
+                const linksContainer = document.getElementById('links-container');
+                linksContainer.innerHTML = '';
+                
+                if (week.links && week.links.length > 0) {
+                    week.links.forEach(link => {
+                        addLink();
+                        const lastLink = linksContainer.lastChild;
+                        lastLink.querySelector('.link-name').value = link.name;
+                        lastLink.querySelector('.link-url').value = link.url;
+                        lastLink.querySelector('.link-type').value = link.type || 'default';
+                    });
+                } else {
+                    addLink(); // Agregar un enlace vacío por defecto
+                }
+                
+                // Configurar modo edición
+                document.getElementById('edit-index').value = index;
+                document.getElementById('submit-button').innerHTML = '<i class="fas fa-save"></i> Actualizar Semana';
+                document.getElementById('cancel-edit').style.display = 'inline-flex';
+                
+                // Desplazarse al formulario
+                document.getElementById('week-form').scrollIntoView({ behavior: 'smooth' });
+                
+                showMessage(`Editando semana ${week.week}`, 'success');
+            }
+        }
+
+        // Eliminar semana
+        function deleteWeek(index) {
+            if (confirm('¿Estás seguro de que quieres eliminar esta semana?')) {
+                const weeksData = JSON.parse(localStorage.getItem('weeksData')) || [];
+                weeksData.splice(index, 1);
+                localStorage.setItem('weeksData', JSON.stringify(weeksData));
+                loadWeeks();
+                showMessage('Semana eliminada correctamente', 'success');
+                
+                // Si estábamos editando esta semana, resetear el formulario
+                if (parseInt(document.getElementById('edit-index').value) === index) {
+                    resetForm();
+                }
+            }
+        }
+
+        // Resetear formulario
+        function resetForm() {
+            document.getElementById('week-form').reset();
+            document.getElementById('edit-index').value = '-1';
+            document.getElementById('submit-button').innerHTML = '<i class="fas fa-save"></i> Guardar Semana';
+            document.getElementById('cancel-edit').style.display = 'none';
+            
+            // Limpiar enlaces (dejar solo uno vacío)
+            const linksContainer = document.getElementById('links-container');
+            linksContainer.innerHTML = '';
+            addLink();
+            
+            // Ocultar vista previa
+            document.getElementById('preview-container').style.display = 'none';
+        }
+
+        // Vista previa de la tarjeta
+        function previewCard() {
+            // Recoger datos del formulario
+            const weekData = {
+                week: document.getElementById('week-number').value || "02",
+                title: document.getElementById('week-title').value || "Diagramas Entidad-Relación",
+                subtitle: document.getElementById('week-subtitle').value || "Modelado conceptual",
+                status: document.getElementById('week-status').value || "Nuevo",
+                description: document.getElementById('week-description').value || "Modelado de los enunciados con notación Chen y Crow's Foot",
+                tags: document.getElementById('week-tags').value.split(',').map(tag => tag.trim()).filter(tag => tag !== '') || ["Miro", "UML", "Cardinalidades"],
+                links: []
+            };
+            
+            // Recoger enlaces
+            const linkInputs = document.querySelectorAll('#links-container .link-input');
+            linkInputs.forEach(input => {
+                const name = input.querySelector('.link-name').value || "Enunciado 1";
+                const url = input.querySelector('.link-url').value || "#";
+                const type = input.querySelector('.link-type').value || "miro";
+                
+                if (name || url) {
+                    weekData.links.push({ name, url, type });
+                }
+            });
+            
+            // Si no hay enlaces, agregar uno de ejemplo
+            if (weekData.links.length === 0) {
+                weekData.links.push({ name: "Enunciado 1", url: "#", type: "miro" });
+                weekData.links.push({ name: "Enunciado 2", url: "#", type: "miro" });
+            }
+            
+            // Generar HTML de la vista previa
+            const previewHTML = `
+                <div class="preview-header">
+                    <div class="preview-number">${weekData.week}</div>
+                    <div class="preview-titles">
+                        <h2>${weekData.title}</h2>
+                        <p class="preview-subtitle">${weekData.subtitle}</p>
+                    </div>
+                    <span class="preview-badge ${weekData.status === 'Nuevo' ? 'new' : weekData.status === 'Importante' ? 'important' : ''}">${weekData.status}</span>
+                </div>
+                <div class="preview-body">
+                    <div class="preview-description">
+                        <p>${weekData.description}</p>
+                    </div>
+                    ${weekData.tags && weekData.tags.length > 0 ? `
+                    <div class="preview-tags">
+                        ${weekData.tags.map(tag => `<span class="preview-tag">${tag}</span>`).join('')}
+                    </div>` : ''}
+                    <div class="preview-actions">
+                        ${weekData.links && weekData.links.length > 0 ? `
+                        <div class="preview-buttons">
+                            ${weekData.links.map(link => `
+                                <a href="#" class="preview-button ${link.type || 'default'}">
+                                    <span class="button-icon">${getIconForType(link.type)}</span>
+                                    ${link.name}
+                                </a>
+                            `).join('')}
+                        </div>` : ''}
+                    </div>
+                </div>
+            `;
+            
+            // Mostrar vista previa
+            document.getElementById('preview-card').innerHTML = previewHTML;
+            document.getElementById('preview-container').style.display = 'block';
+            
+            // Desplazarse a la vista previa
+            document.getElementById('preview-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Mostrar mensajes
+        function showMessage(text, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = text;
+            messageEl.className = `message ${type}`;
+            
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 3000);
+        }
+
+        // Obtener icono para el tipo de enlace
+        function getIconForType(type) {
+            const icons = {
+                'canva': '🎨',
+                'miro': '📊',
+                'sheets': '📑',
+                'exam': '📝',
+                'pdf': '📄',
+                'docs': '📋',
+                'default': '🔗'
+            };
+            
+            return icons[type] || icons['default'];
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Administrador - Repositorio Académico</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a, #1a0000, #330000);
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-box {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    border: 1px solid rgba(255, 0, 0, 0.5);
+}
+
+.login-logo {
+    width: 150px;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 0 10px rgba(255, 0, 0, 0.7));
+}
+
+.login-title {
+    color: #ff0000;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+    margin-bottom: 10px;
+    font-size: 2.2rem;
+}
+
+.login-subtitle {
+    color: #ff6666;
+    margin-bottom: 35px;
+    font-size: 1.1rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ff8080;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid #330000;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ff0000;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+}
+
+.login-button {
+    background: #ff0000;
+    color: #0a0a0a;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.login-button:hover {
+    background: #ff1a1a;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.9);
+}
+
+.back-link {
+    display: block;
+    margin-top: 20px;
+    color: #ff4d4d;
+    text-decoration: underline;
+}
+
+.error-message {
+    color: #ff3333;
+    margin-top: 10px;
+    display: none;
+}
+
+.note {
+    margin-top: 30px;
+    color: #ff8080;
+    font-size: 0.9rem;
+}
+
+.university {
+    margin-top: 25px;
+    color: #ff6666;
+    font-weight: 500;
+}
+
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <img src="logo.png" alt="Logo UPLA" class="login-logo">
+            <h1 class="login-title">Panel de Administración</h1>
+            <p class="login-subtitle">Acceso exclusivo para administradores</p>
+            
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-user">Usuario:</label>
+                    <input type="text" id="admin-user" placeholder="Ingresa tu usuario" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="admin-pass">Contraseña:</label>
+                    <input type="password" id="admin-pass" placeholder="Ingresa tu contraseña" required>
+                </div>
+                
+                <button type="submit" class="login-button">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+                
+                <div id="error-message" class="error-message">
+                    Usuario o contraseña incorrectos
+                </div>
+            </form>
+            
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Volver al repositorio
+            </a>
+            
+            <p class="note">Solo personal autorizado puede acceder a esta área</p>
+            <p class="university">Universidad Peruana Los Andes</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const user = document.getElementById('admin-user').value;
+            const pass = document.getElementById('admin-pass').value;
+            
+            // Credenciales de administrador (puedes cambiarlas)
+            const ADMIN_CREDENTIALS = {
+                user: "admin",
+                pass: "admin123"
+            };
+            
+            if (user === ADMIN_CREDENTIALS.user && pass === ADMIN_CREDENTIALS.pass) {
+                // Guardar estado de sesión
+                localStorage.setItem('adminLoggedIn', 'true');
+                // Redirigir al panel de administración
+                window.location.href = 'admin-panel.html';
+            } else {
+                document.getElementById('error-message').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
